@@ -1,36 +1,394 @@
-# This is a basic workflow to help you get started with Actions
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AÞ-Þrif Fjárfestingartækifæri - Teaser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+/* 1. UPPSETNING OG BREYTUR */
+* { box-sizing: border-box; }
 
-name: CI
+body {
+  background-color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  min-height: 100vh;
+  padding: 30px 15px;
+  margin: 0;
+}
 
-# Controls when the workflow will run
-on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+.slide-container {
+  background-color: #fff;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Sans", sans-serif;
+  gap: 30px;
+  min-height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 50px 60px;
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  border-radius: 12px;
+}
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+.slide-container > * { position: relative; z-index: 1; }
+.main-content { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
-jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+/* 2. LETUR OG TEXTI */
+.slide-container h1 {
+  color: #f3f0df;
+  font-family: "Merriweather", serif;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 20px 0;
+  font-size: clamp(40px, 5vw, 80px);
+  letter-spacing: 2px;
+}
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+.slide-container h2, .slide-container h3 {
+  font-family: "Merriweather", serif;
+  font-weight: 700;
+  margin: 0;
+}
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+.slide-container p, .slide-container li, .slide-container .subtitle {
+  font-family: "DM Sans", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+.slide-container .slide-title {
+  font-size: clamp(30px, 3vw, 45px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin-bottom: 30px;
+  width: 100%;
+  text-align: left;
+}
+
+.slide-container h3 { font-size: 26px; margin-bottom: 15px; }
+.slide-container .subtitle { color: #11caa0; font-size: clamp(20px, 2.5vw, 30px); font-weight: 400; letter-spacing: 1px; margin-top: 20px; font-family: "Merriweather", serif;}
+
+/* 3. UPPSETNING Á EFNISSVÆÐUM */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+  justify-content: center;
+}
+
+.title-layout { text-align: left; width: 100%; }
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+}
+
+@media (max-width: 968px) {
+  .two-column {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .slide-container {
+    padding: 30px;
+  }
+}
+
+.two-column ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.two-column li {
+  margin-bottom: 20px;
+  padding-left: 35px;
+  position: relative;
+}
+
+.two-column li::before {
+  content: '■';
+  color: #005088;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 16px;
+}
+
+.image-wrapper {
+  border: 4px solid #005088;
+  height: 480px;
+  max-width: 100%;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 8px;
+  background-color: #e2e8f0;
+}
+
+@media (max-width: 968px) {
+    .image-wrapper { height: 300px; }
+}
+
+.image-wrapper img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Two Tone Slide Adjustments */
+.two-tone-slide { padding: 0; overflow: hidden; }
+.two-tone-slide .two-column { gap: 0; height: 100%; }
+
+/* 4. TÖFLU UPPSETNING */
+.table-layout { width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow-x: auto; }
+.table-layout table { border-collapse: collapse; width: 100%; background-color: #fff; min-width: 700px; }
+.table-layout th, .table-layout td { padding: 16px 20px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+.table-layout th:first-child, .table-layout td:first-child { text-align: left; }
+.table-layout th { background-color: #005088; color: #f3f0df; font-family: "Merriweather", serif; font-size: 16px; font-weight: 700; border-bottom: none; }
+.table-layout td { color: #121212; font-family: "DM Sans", sans-serif; font-size: 16px; font-weight: 500; }
+.table-layout tr:last-child td { border-bottom: none; font-weight: 700; background-color: #f8fafc; color: #005088; }
+
+/* 6. ÞRÍSKIPTAR MYNDIR UPPSETNING */
+.tiled-content { display: flex; gap: 30px; justify-content: space-between; width: 100%; align-items: stretch; flex-wrap: wrap;}
+.image-tile { flex: 1; min-width: 250px; text-align: left; display: flex; flex-direction: column; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05);}
+.image-tile .image-wrapper { height: 200px; margin-bottom: 0; overflow: hidden; border: none; border-radius: 0; width: 100%; }
+.image-tile .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.image-tile .text-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; background-color: #fff;}
+.image-tile h3 { font-size: 20px; color: #005088; margin-bottom: 15px; font-family: "Merriweather", serif; line-height: 1.3;}
+.image-tile p { font-size: 15px; color: #475569; line-height: 1.5; font-family: "DM Sans", sans-serif; margin: 0;}
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Forsíða -->
+<div class="slide-container" id="slide1" style="background-color: #005088;">
+  <div class="content-area">
+    <div class="title-layout">
+      <h1>AÞ-Þrif & Varnir<br />Eftirlit</h1>
+      <p class="subtitle">Útkaup á 44,22% hlut – Fjárfestingartækifæri</p>
+      <div style="margin-top: 40px; max-width: 800px;">
+        <p style="color: #cdd6e2; font-size: 20px;">Arnar Þorsteinsson, stofnandi AÞ-Þrifa, leitar að meðfjárfesti til að fjármagna útkaup á minnihlutaeigendum og styðja við frekari samþættingu og vöxt á íslenskum þjónustumarkaði. Heildarvirði (EV) er fastsett á 900 milljónir króna.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 2: Félagið -->
+<div class="slide-container" id="slide2" style="background-color: #f3f0df;">
+  <div class="content-area">
+    <h2 class="slide-title" style="color: #005088;">Félagið & Staðan Í Dag</h2>
+    <div class="two-column">
+      <div class="main-content" style="color: #121212;">
+        <ul style="font-size: 18px;">
+          <li><strong>Sterk Staða:</strong> Stofnað fyrir 19 árum og er þriðja stærsta ræstingafyrirtæki landsins með um 250 starfsmenn.</li>
+          <li><strong>Hröð Tekjuaukning:</strong> Frá árinu 2022 hafa tekjur samstæðunnar aukist um yfir 73%, með stórum samningum við sveitarfélög.</li>
+          <li><strong>Dótturfélagið Varnir og Eftirlit:</strong> Keypt árið 2023, tryggir stöðugar áskriftartekjur við þjónustu á matvælafyrirtækjum.</li>
+          <li><strong>Framúrskarandi Vottanir:</strong> Eina félagið á Íslandi vottað í þrifum á gagnaverum (ISO 14001:2015, INSTA 800 og Svanurinn).</li>
+          <li><strong>Verðlaunaður Vinnustaður:</strong> Valið 'Great Place To Work' fyrir konur tvö ár í röð ásamt viðurkenningu Framúrskarandi Fyrirtækja.</li>
+        </ul>
+      </div>
+      
+      <div class="image-wrapper" style="position: relative; background-color: #005088; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+        <!-- Varakerfi: Birtist ef myndin hleðst ekki -->
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#11caa0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+        </svg>
+        <h3 style="color: #f3f0df; font-family: 'Merriweather', serif; font-size: 24px;">Fagleg Ræsting & Þrif</h3>
+        
+        <!-- Aðalmynd: Hylur varakerfið ef hún virkar -->
+        <img src="https://images.pexels.com/photos/6195129/pexels-photo-6195129.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fagleg ræsting" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onerror="this.style.display='none'" />
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Slide 3: Tafla -->
+<div class="slide-container" id="slide3" style="background-color: #f3f0df;">
+  <div class="content-area">
+    <h2 class="slide-title" style="color: #005088;">Fjárhagsleg Þróun (Samstæða í þús. kr.)</h2>
+    <div class="table-layout">
+      <table>
+        <thead>
+          <tr>
+            <th>Rekstrarliður</th>
+            <th>2021</th>
+            <th>2022</th>
+            <th>2023</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>2026 (Áætlun)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Rekstrartekjur</strong></td>
+            <td>942.204</td>
+            <td>1.392.928</td>
+            <td>1.938.757</td>
+            <td>2.234.397</td>
+            <td>2.410.000</td>
+            <td>2.578.700</td>
+          </tr>
+          <tr>
+            <td>Kostnaðarverð seldrar þjónustu</td>
+            <td>-49.591</td>
+            <td>-172.479</td>
+            <td>-101.051</td>
+            <td>-80.187</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>Laun og launatengd gjöld</td>
+            <td>-707.746</td>
+            <td>-1.024.883</td>
+            <td>-1.586.043</td>
+            <td>-1.790.200</td>
+            <td>-1.954.743</td>
+            <td>-2.013.385</td>
+          </tr>
+          <tr>
+            <td>Annar rekstrarkostnaður</td>
+            <td>-133.134</td>
+            <td>-177.706</td>
+            <td>-210.957</td>
+            <td>-252.711</td>
+            <td>-305.257</td>
+            <td>-396.834</td>
+          </tr>
+          <tr>
+            <td><strong>EBITDA</strong></td>
+            <td>51.733</td>
+            <td>17.860</td>
+            <td>40.706</td>
+            <td>110.491</td>
+            <td>150.000</td>
+            <td>168.481</td>
+          </tr>
+          <tr>
+            <td><strong>EBITDA Framlegð %</strong></td>
+            <td>5%</td>
+            <td>1%</td>
+            <td>2%</td>
+            <td>5%</td>
+            <td>6%</td>
+            <td>7%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 25px; color: #475569; font-size: 15px; font-style: italic;">* Vænt EBITDA fyrir Varnir og Eftirlit eitt og sér er áætlað um 70 m.kr árið 2025.</p>
+  </div>
+</div>
+
+<!-- Slide 4: Mynd og vöxtur -->
+<div class="slide-container two-tone-slide" id="slide4">
+  <div class="two-column">
+    <div class="main-content" style="background-color: #f3f0df; padding: 50px; color: #121212; height: 100%;">
+      <h2 class="slide-title" style="color: #005088; margin-bottom: 20px;">Sögulegur Vöxtur Tekna</h2>
+      <p style="font-size: 18px; margin-bottom: 20px;">
+        Samstæðan hefur sýnt gríðarlega mikinn og stöðugan vöxt á síðustu árum, sérstaklega í kjölfar nýrra samninga við opinbera aðila og kaupa á Vörnum og Eftirliti.
+      </p>
+      <p style="font-size: 18px;">
+        Markvisst er unnið að því að auka framlegð með stafrænni umbreytingu og vélmennavæðingu til framtíðar.
+      </p>
+    </div>
+    <div style="background-color: #005088; padding: 50px 40px; display: flex; align-items: center; justify-content: center; height: 100%;">
+      <div class="image-wrapper" style="position: relative; border-color: #11caa0; box-shadow: 0 10px 25px rgba(0,0,0,0.2); background-color: #005088; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
+        <!-- Varakerfi -->
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#11caa0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <h3 style="color: #f3f0df; font-family: 'Merriweather', serif; font-size: 24px;">Fjárhagslegur Vöxtur</h3>
+        <!-- Aðalmynd -->
+        <img src="https://images.pexels.com/photos/7567443/pexels-photo-7567443.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Fjárhagslegur vöxtur" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 5: Framtíð -->
+<div class="slide-container" id="slide5" style="background-color: #e2e8f0;">
+  <div class="content-area">
+    <h2 class="slide-title" style="color: #005088;">Framtíðarsýn & Vaxtartækifæri</h2>
+    <div class="tiled-content">
+      
+      <div class="image-tile">
+        <div class="image-wrapper" style="position: relative; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#005088" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Yfirtökur" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onerror="this.style.display='none'" />
+        </div>
+        <div class="text-content">
+          <h3>Yfirtökur & Samrunar</h3>
+          <p>Mikil tækifæri til vaxtar í gegnum M&A. Áætlað er að stækka félagið með yfirtökum á tengdum rekstri, svo sem smærri fyrirtækjum í garðaþjónustu eða meindýraeyðingu.</p>
+        </div>
+      </div>
+
+      <div class="image-tile">
+        <div class="image-wrapper" style="position: relative; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#005088" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <path d="M9 22v-4h6v4"></path>
+              <path d="M8 6h.01"></path>
+              <path d="M16 6h.01"></path>
+              <path d="M12 6h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M16 10h.01"></path>
+              <path d="M16 14h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M8 14h.01"></path>
+          </svg>
+          <img src="https://images.pexels.com/photos/269077/pexels-photo-269077.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fasteignaumsjón" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onerror="this.style.display='none'" />
+        </div>
+        <div class="text-content">
+          <h3>Nýjar Þjónustueiningar</h3>
+          <p>Tækifæri til að nýta núverandi viðskiptatengsl til að bjóða heildstæða fasteignaumsjón, vaktþjónustu eða annars konar sérhæfða þjónustu á B2B markaði.</p>
+        </div>
+      </div>
+
+      <div class="image-tile">
+        <div class="image-wrapper" style="position: relative; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#005088" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8" y2="16"></line>
+              <line x1="16" y1="16" x2="16" y2="16"></line>
+          </svg>
+          <img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tækni" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2;" onerror="this.style.display='none'" />
+        </div>
+        <div class="text-content">
+          <h3>Tækni & Sjálfvirkni</h3>
+          <p>Umfangsmikil áhersla lögð á stafræna umbreytingu (AI) og vélmenni (Robots) við daglegan rekstur sem mun draga mikið úr launakostnaði og auka rekstrarhagnað (EBITDA).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
